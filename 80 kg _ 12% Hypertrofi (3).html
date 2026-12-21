@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>80 kg / 12% – Upper/Lower Hypertrofi</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1c2742;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.15);
+      --blue: #38bdf8;
+      --blue-soft: rgba(56, 189, 248, 0.14);
+      --border: #253352;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    h1 { font-size: 1.05rem; margin: 0; font-weight: 800; }
+    .subtitle { font-size: 0.74rem; color: var(--muted); margin-top: 2px; }
+    .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .panel-title { font-size: 1rem; font-weight: 700; margin: 0 0 6px; }
+    .muted { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-accent { background: var(--accent); color: #0b1120; }
+    .btn-ok { background: var(--ok); color: #052e16; }
+    .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.74rem; }
+    .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .phase-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .phase-btn.active { border-color: var(--accent); background: var(--accent-soft); }
+    .phase-btn .p-name { font-size: 0.82rem; font-weight: 800; }
+    .phase-btn .p-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+    .kcal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat-label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-val { font-size: 1.15rem; font-weight: 800; margin-top: 3px; color: var(--text); }
+    .stat-val.accent { color: var(--accent); }
+    .stat-val.ok { color: var(--ok); }
+    .stat-val.blue { color: var(--blue); }
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .field label { display: block; font-size: 0.7rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      outline: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); }
+    .ex-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .ex-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .ex-name { font-size: 0.94rem; font-weight: 700; }
+    .ex-note { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    .set-row {
+      display: grid;
+      grid-template-columns: 36px 1fr 1fr 56px;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .set-num { font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+    .set-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+    .set-input:focus { border-color: var(--accent); }
+    .ok-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 7px 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ok-btn.done { background: var(--ok); color: #052e16; border-color: var(--ok); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .check-row.done { border-color: var(--ok); background: var(--ok-soft); }
+    .check-row input { width: 18px; height: 18px; accent-color: var(--ok); cursor: pointer; }
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(11, 17, 32, 0.97);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .nav-btn {
+      background: none;
+      border: 0;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .timer-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .timer-modal.open { display: flex; }
+    .timer-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      width: 100%;
+      max-width: 320px;
+      text-align: center;
+    }
+    .timer-big { font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 10px 0; color: var(--accent); }
+    .hidden { display: none !important; }
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Header -->
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="brand">
+          <span class="dot"></span>
+          <h1>80 kg / 12% Hypertrofi</h1>
+        </div>
+        <div class="subtitle" id="headerSub">Byggfas • Upper/Lower 3–4 pass/v</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="openTimer()">⏱ Timer</button>
+    </div>
+  </header>
+
+  <!-- Toast-meddelande -->
+  <div id="toast" class="toast hidden"></div>
+
+  <main class="container">
+    <!-- FLIK 1: PASS -->
+    <section id="tab-pass">
+      <div class="pills" id="workoutPills"></div>
+      <div id="workoutContent"></div>
+    </section>
+
+    <!-- FLIK 2: FAS & KCAL -->
+    <section id="tab-fas" class="hidden">
+      <div class="panel">
+        <div class="panel-title">Välj träningsfas</div>
+        <div class="muted">Byt mellan byggfas, deff och balans – dina kalorimål och makros uppdateras direkt.</div>
+        <div class="phase-grid">
+          <button class="phase-btn" id="phase-bulk" onclick="setPhase('bulk')">
+            <div class="p-name">Byggfas</div>
+            <div class="p-sub">+250 kcal • 82–83 kg</div>
+          </button>
+          <button class="phase-btn" id="phase-cut" onclick="setPhase('cut')">
+            <div class="p-name">Deff</div>
+            <div class="p-sub">−450 kcal • 80 kg</div>
+          </button>
+          <button class="phase-btn" id="phase-maint" onclick="setPhase('maint')">
+            <div class="p-name">Recomp</div>
+            <div class="p-sub">±0 kcal • Balans</div>
+          </button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="calcWeight">Vikt (kg)</label>
+            <input id="calcWeight" type="number" step="0.1" inputmode="decimal" oninput="updateCalc()" />
+          </div>
+          <div class="field">
+            <label for="calcHeight">Längd (cm)</label>
+            <input id="calcHeight" type="number" inputmode="numeric" oninput="updateCalc()" />
+          </div>
+          <div class="field">
+            <label for="calcAge">Ålder</label>
+            <input id="calcAge" type="number" inputmode="numeric" oninput="updateCalc()" />
+          </div>
+          <div class="field">
+            <label for="calcActivity">Aktivitet</label>
+            <select id="calcActivity" onchange="updateCalc()">
+              <option value="1.45">Lätt (3 pass + PW)</option>
+              <option value="1.55">Medel (4 pass + 8k steg)</option>
+              <option value="1.65">Hög (4 pass + 10k+ steg)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kcal-grid">
+          <div class="stat-box">
+            <div class="stat-label">Dagligt mål</div>
+            <div class="stat-val accent" id="kcalTarget">–</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Underhåll (TDEE)</div>
+            <div class="stat-val" id="kcalTdee">–</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Protein (fast mål)</div>
+            <div class="stat-val ok" id="macroProtein">150 g</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Fett / Kolhydrater</div>
+            <div class="stat-val blue" id="macroFC" style="font-size:0.95rem;">–</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Tidslinje till 80 kg / 12 %</div>
+        <div class="muted" id="timelineText"></div>
+      </div>
+    </section>
+
+    <!-- FLIK 3: DAGLIGT & VIKT -->
+    <section id="tab-daily" class="hidden">
+      <div class="panel">
+        <div class="panel-title">Daglig checklista</div>
+        <div class="muted" style="margin-bottom:10px;">Enkla grundvanor som gör störst skillnad för muskelmassa och fettprocent.</div>
+        <div id="dailyChecklist"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Logga kroppsvikt & midja</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="logWeight">Vikt (kg)</label>
+            <input id="logWeight" type="number" step="0.1" inputmode="decimal" placeholder="77.0" />
+          </div>
+          <div class="field">
+            <label for="logWaist">Midja (cm)</label>
+            <input id="logWaist" type="number" step="0.5" inputmode="decimal" placeholder="86" />
+          </div>
+        </div>
+        <button class="btn btn-accent" style="width:100%;margin-top:10px;" onclick="addBodyLog()">Spara mätning</button>
+        <div id="bodyChart" style="margin-top:12px;"></div>
+        <div id="bodyLogList" style="margin-top:8px;"></div>
+      </div>
+    </section>
+
+    <!-- FLIK 4: INFO & BACKUP -->
+    <section id="tab-info" class="hidden">
+      <div class="panel">
+        <div class="panel-title">Anpassningar i programmet</div>
+        <div class="muted">
+          • <strong>L4–L5:</strong> Rumänska marklyft och benspark/benpress med stabil bål och kontrollerad excentrisk fas.<br>
+          • <strong>Handleder/båtben & underarmar:</strong> Neutralt grepp där det går, remmar vid drag och undvik onödigt smärtsam extension.<br>
+          • <strong>Progression:</strong> Öka vikten först när du klarar översta reps-intervallet med ren teknik i alla set.
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Säkerhetskopia (JSON)</div>
+        <div class="muted" style="margin-bottom:10px;">All data sparas lokalt i webbläsaren. Exportera gärna en backup då och då.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-ghost" onclick="exportData()">Exportera backup</button>
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            Importera backup
+            <input type="file" accept=".json,application/json" class="hidden" onchange="importData(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottennavigering -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-pass" onclick="switchTab('pass')"><span>🏋️</span><span>Pass</span></button>
+    <button class="nav-btn" id="nav-fas" onclick="switchTab('fas')"><span>🎯</span><span>Fas & Kcal</span></button>
+    <button class="nav-btn" id="nav-daily" onclick="switchTab('daily')"><span>📈</span><span>Dagligt</span></button>
+    <button class="nav-btn" id="nav-info" onclick="switchTab('info')"><span>ℹ️</span><span>Info</span></button>
+  </nav>
+
+  <!-- Vilotimer-modal -->
+  <div class="timer-modal" id="timerModal" onclick="if(event.target===this) closeTimer()">
+    <div class="timer-box">
+      <div style="font-weight:700;">Vilotimer</div>
+      <div class="timer-big" id="timerBig">00:00</div>
+      <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-ghost btn-sm" onclick="startTimer(60)">60s</button>
+        <button class="btn btn-ghost btn-sm" onclick="startTimer(90)">90s</button>
+        <button class="btn btn-ghost btn-sm" onclick="startTimer(120)">2:00</button>
+        <button class="btn btn-ghost btn-sm" onclick="startTimer(180)">3:00</button>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+        <button class="btn btn-accent btn-sm" onclick="stopTimer()">Stopp</button>
+        <button class="btn btn-ghost btn-sm" onclick="closeTimer()">Stäng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'hypertrofi_80_12_v2';
+
+    const WORKOUTS = [
+      {
+        id: 'upper_a', label: 'Överkropp A', title: 'Överkropp A – Press & Rygg',
+        exercises: [
+          { group: 'Bröst', name: 'Bänkpress / Hantelpress', sets: 3, reps: '6–8', note: 'Vila 2–3 min. Kontrollera nedvägen.' },
+          { group: 'Rygg', name: 'Viktade chins / Latsdrag', sets: 3, reps: '6–8', note: 'Remmar OK för att spara underarmar.' },
+          { group: 'Axlar', name: 'Militärpress (stående/sittande)', sets: 3, reps: '6–10', note: 'Spänn bålen (L4–L5).' },
+          { group: 'Rygg', name: 'Bröststödd rodd / Kabelrodd', sets: 3, reps: '8–12', note: 'Skonar ländryggen.' },
+          { group: 'Axlar', name: 'Sidolyft i kabel/hantel', sets: 3, reps: '12–15', note: 'Fokus på kontakt.' },
+          { group: 'Armar', name: 'Triceps pushdown (rep)', sets: 3, reps: '10–12', note: 'Neutralt grepp.' }
+        ]
+      },
+      {
+        id: 'lower_a', label: 'Underkropp A', title: 'Underkropp A – Framsida & Mage',
+        exercises: [
+          { group: 'Ben', name: 'Knäböj / Benpress', sets: 3, reps: '6–10', note: 'Välj benpress om ländryggen känns trött.' },
+          { group: 'Ben', name: 'Rumänska marklyft (RDL)', sets: 3, reps: '8–10', note: 'Remmar OK, stoppa innan ryggen rundas.' },
+          { group: 'Ben', name: 'Benspark (maskin)', sets: 3, reps: '10–15', note: 'Håll 1 sek i toppläget.' },
+          { group: 'Ben', name: 'Lårcurl (sittande/liggande)', sets: 3, reps: '10–12', note: 'Full stretch.' },
+          { group: 'Vader', name: 'Stående vadpress', sets: 3, reps: '10–15', note: 'Paus i botten.' },
+          { group: 'Mage', name: 'Hängande gorilla crunch', sets: 3, reps: '10–15', note: 'Kontrollerad rörelse.' }
+        ]
+      },
+      {
+        id: 'upper_b', label: 'Överkropp B', title: 'Överkropp B – Hypertrofi',
+        exercises: [
+          { group: 'Bröst', name: 'Sned hantelpress', sets: 3, reps: '8–12', note: 'Neutral/lätt vinklad handled.' },
+          { group: 'Rygg', name: 'Latsdrag (brett eller neutralt)', sets: 3, reps: '8–12', note: 'Full stretch i toppen.' },
+          { group: 'Bröst', name: 'Cablecross / Flyes', sets: 3, reps: '12–15', note: 'Kontrollerat.' },
+          { group: 'Rygg', name: 'High pull / Face pulls', sets: 3, reps: '10–15', note: 'Bra för bakre axlar.' },
+          { group: 'Biceps', name: 'Hammercurl', sets: 3, reps: '10–12', note: 'Snällare mot underarmssenor.' },
+          { group: 'Triceps', name: 'Overhead triceps (rep)', sets: 3, reps: '10–15', note: 'Sträck ut triceps.' }
+        ]
+      },
+      {
+        id: 'lower_b', label: 'Underkropp B', title: 'Underkropp B – Baksida & Bål',
+        exercises: [
+          { group: 'Ben', name: 'Rumänska marklyft / Höftlyft', sets: 3, reps: '8–10', note: 'Fokus säte & baksida lår.' },
+          { group: 'Ben', name: 'Bulgariska utfall / Benpress', sets: 3, reps: '8–12', note: 'Kontrollerad balans.' },
+          { group: 'Ben', name: 'Lårcurl (maskin)', sets: 3, reps: '10–15', note: 'Jobba nära failure.' },
+          { group: 'Ben', name: 'Benspark (maskin)', sets: 3, reps: '12–15', note: 'Ren pump.' },
+          { group: 'Mage', name: 'Cable crunch / Hjulet', sets: 3, reps: '10–15', note: 'Undvik svank.' }
+        ]
+      }
+    ];
+
+    const DAILY_ITEMS = [
+      { id: 'protein', label: '150 g protein nått' },
+      { id: 'pw', label: 'Powerwalk 30–45 min / 8 000+ steg' },
+      { id: 'sleep', label: '7–8 timmars sömn' },
+      { id: 'water', label: 'Vatten & återhämtning OK' }
+    ];
+
+    const PHASES = {
+      bulk:  { name: 'Byggfas', delta: 250,  text: '<strong>Byggfas (ca 6–8 mån):</strong> Sikta på +200–300 kcal/dag upp mot <strong>82–83 kg</strong> och pressa vikterna stadigt i gymmet. Målet är +0,2–0,4 kg per vecka.' },
+      cut:   { name: 'Deff',    delta: -450, text: '<strong>Deff (ca 2–3 mån):</strong> Ligg −400–500 kcal/dag ner mot <strong>80 kg / 12 %</strong>. Behåll tunga set och 150 g protein/dag för att spara muskelmassan.' },
+      maint: { name: 'Recomp',  delta: 0,    text: '<strong>Recomp (ca 12–15 mån):</strong> Ligg runt energibalans (±0 kcal). Du bygger muskler och tappar fett samtidigt – långsammare men utan viktuppgång.' }
+    };
+
+    let state = loadState();
+    let activeWorkout = WORKOUTS[0].id;
+    let timerInt = null;
+    let timerSec = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        phase: 'bulk',
+        profile: { weight: 77, height: 180, age: 48, activity: 1.55 },
+        sets: {},
+        daily: {},
+        bodyLogs: [{ date: new Date().toISOString().slice(0,10), weight: 77, waist: 86 }]
+      };
+    }
+
+    function saveState() {
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), 2400);
+    }
+
+    function switchTab(tab) {
+      ['pass','fas','daily','info'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+      });
+      if (tab === 'fas') renderFas();
+      if (tab === 'daily') renderDaily();
+    }
+
+    function renderPass() {
+      const pills = document.getElementById('workoutPills');
+      pills.innerHTML = WORKOUTS.map(w =>
+        `<button class="pill ${w.id === activeWorkout ? 'active' : ''}" onclick="activeWorkout='${w.id}';renderPass();">${w.label}</button>`
+      ).join('');
+
+      const w = WORKOUTS.find(x => x.id === activeWorkout);
+      const html = w.exercises.map((ex, ei) => {
+        const rows = Array.from({ length: ex.sets }, (_, si) => {
+          const k = `${w.id}_${ei}_${si}`;
+          const s = state.sets[k] || { w: '', r: '', done: false };
+          return `<div class="set-row">
+            <div class="set-num">#${si + 1}</div>
+            <input class="set-input" type="text" inputmode="decimal" placeholder="kg" value="${s.w}" oninput="updSet('${k}','w',this.value)" />
+            <input class="set-input" type="text" inputmode="numeric" placeholder="${ex.reps}" value="${s.r}" oninput="updSet('${k}','r',this.value)" />
+            <button class="ok-btn ${s.done ? 'done' : ''}" onclick="toggleSet('${k}')">${s.done ? '✓' : 'OK'}</button>
+          </div>`;
+        }).join('');
+        return `<div class="ex-card">
+          <div class="ex-head">
+            <div>
+              <div class="tag">${ex.group}</div>
+              <div class="ex-name">${ex.name}</div>
+              <div class="ex-note">${ex.sets} set × ${ex.reps} • ${ex.note}</div>
+            </div>
+          </div>
+          ${rows}
+        </div>`;
+      }).join('');
+
+      document.getElementById('workoutContent').innerHTML = `
+        <div class="panel">
+          <div class="panel-title">${w.title}</div>
+          <div class="muted">Logga vikter och bocka av set. Tryck på Timer uppe till höger för vila.</div>
+        </div>
+        ${html}`;
+    }
+
+    function updSet(k, field, val) {
+      if (!state.sets[k]) state.sets[k] = { w: '', r: '', done: false };
+      state.sets[k][field] = val;
+      saveState();
+    }
+
+    function toggleSet(k) {
+      if (!state.sets[k]) state.sets[k] = { w: '', r: '', done: false };
+      state.sets[k].done = !state.sets[k].done;
+      saveState();
+      renderPass();
+    }
+
+    function setPhase(p) {
+      state.phase = p;
+      saveState();
+      renderFas();
+    }
+
+    function updateCalc() {
+      state.profile.weight = parseFloat(document.getElementById('calcWeight').value) || 77;
+      state.profile.height = parseFloat(document.getElementById('calcHeight').value) || 180;
+      state.profile.age = parseFloat(document.getElementById('calcAge').value) || 48;
+      state.profile.activity = parseFloat(document.getElementById('calcActivity').value) || 1.55;
+      saveState();
+      calcAndShow();
+    }
+
+    function calcAndShow() {
+      const { weight, height, age, activity } = state.profile;
+      const bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+      const tdee = Math.round(bmr * activity);
+      const ph = PHASES[state.phase] || PHASES.bulk;
+      const target = Math.max(1500, Math.round((tdee + ph.delta) / 10) * 10);
+      const protein = 150;
+      const fat = Math.round(weight * 0.8);
+      const carbs = Math.max(50, Math.round((target - protein * 4 - fat * 9) / 4));
+
+      document.getElementById('kcalTdee').textContent = tdee + ' kcal';
+      document.getElementById('kcalTarget').textContent = target + ' kcal';
+      document.getElementById('macroProtein').textContent = protein + ' g';
+      document.getElementById('macroFC').textContent = `${fat} g / ${carbs} g`;
+      document.getElementById('timelineText').innerHTML = ph.text;
+      document.getElementById('headerSub').textContent = `${ph.name} (${target} kcal) • Upper/Lower`;
+    }
+
+    function renderFas() {
+      ['bulk','cut','maint'].forEach(p => {
+        document.getElementById('phase-' + p).classList.toggle('active', state.phase === p);
+      });
+      document.getElementById('calcWeight').value = state.profile.weight;
+      document.getElementById('calcHeight').value = state.profile.height;
+      document.getElementById('calcAge').value = state.profile.age;
+      document.getElementById('calcActivity').value = String(state.profile.activity);
+      calcAndShow();
+    }
+
+    function renderDaily() {
+      const today = new Date().toISOString().slice(0,10);
+      if (!state.daily[today]) state.daily[today] = {};
+      document.getElementById('dailyChecklist').innerHTML = DAILY_ITEMS.map(item => {
+        const done = !!state.daily[today][item.id];
+        return `<label class="check-row ${done ? 'done' : ''}">
+          <span style="font-size:0.86rem;font-weight:600;">${item.label}</span>
+          <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleDaily('${today}','${item.id}',this.checked)" />
+        </label>`;
+      }).join('');
+
+      const list = document.getElementById('bodyLogList');
+      list.innerHTML = state.bodyLogs.slice().reverse().slice(0, 8).map(b =>
+        `<div class="log-item"><span>${b.date}</span><span><strong>${b.weight} kg</strong>${b.waist ? ' • ' + b.waist + ' cm' : ''}</span></div>`
+      ).join('');
+      renderChart();
+    }
+
+    function toggleDaily(day, id, val) {
+      if (!state.daily[day]) state.daily[day] = {};
+      state.daily[day][id] = val;
+      saveState();
+      renderDaily();
+    }
+
+    function addBodyLog() {
+      const w = parseFloat(document.getElementById('logWeight').value);
+      const wa = parseFloat(document.getElementById('logWaist').value);
+      if (!w) {
+        showToast('Ange en vikt först.');
+        return;
+      }
+      state.bodyLogs.push({ date: new Date().toISOString().slice(0,10), weight: w, waist: wa || null });
+      state.profile.weight = w;
+      document.getElementById('logWeight').value = '';
+      document.getElementById('logWaist').value = '';
+      saveState();
+      renderDaily();
+      calcAndShow();
+      showToast('Mätning sparad!');
+    }
+
+    function renderChart() {
+      const el = document.getElementById('bodyChart');
+      const data = state.bodyLogs.slice(-10);
+      if (data.length < 2) { el.innerHTML = ''; return; }
+      const ws = data.map(d => d.weight);
+      const min = Math.min(...ws) - 0.5, max = Math.max(...ws) + 0.5;
+      const pts = data.map((d, i) => {
+        const x = (i / (data.length - 1)) * 280 + 10;
+        const y = 70 - ((d.weight - min) / (max - min || 1)) * 55;
+        return `${x},${y}`;
+      }).join(' ');
+      el.innerHTML = `<svg viewBox="0 0 300 85" style="width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+        <polyline fill="none" stroke="#f97316" stroke-width="2.5" points="${pts}" />
+      </svg>`;
+    }
+
+    function openTimer() { document.getElementById('timerModal').classList.add('open'); }
+    function closeTimer() { document.getElementById('timerModal').classList.remove('open'); }
+    function updateTimerUi() {
+      const m = Math.floor(timerSec / 60), s = timerSec % 60;
+      document.getElementById('timerBig').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    function startTimer(sec) {
+      stopTimer();
+      timerSec = sec;
+      updateTimerUi();
+      timerInt = setInterval(() => {
+        timerSec--;
+        if (timerSec <= 0) {
+          timerSec = 0; updateTimerUi(); stopTimer(); playBeep(); showToast('Vilan är klar!'); return;
+        }
+        updateTimerUi();
+      }, 1000);
+    }
+    function stopTimer() { if (timerInt) { clearInterval(timerInt); timerInt = null; } }
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = 880; g.gain.value = 0.2;
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); setTimeout(() => { o.stop(); ctx.close(); }, 350);
+      } catch (e) {}
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `hypertrofi-80-12-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exporterad!');
+    }
+
+    function importData(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = JSON.parse(r.result);
+          saveState();
+          renderPass();
+          renderFas();
+          renderDaily();
+          showToast('Backup importerad!');
+        } catch (err) {
+          showToast('Kunde inte läsa JSON-filen.');
+        }
+      };
+      r.readAsText(file);
+    }
+
+    renderPass();
+    calcAndShow();
+  </script>
+</body>
+</html>
