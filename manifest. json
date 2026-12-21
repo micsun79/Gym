@@ -1,0 +1,15 @@
+{
+  "name": "80 kg / 12% Hypertrofi",
+  "short_name": "Gym",
+  "start_url": "/Gym/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2964/2964514.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
